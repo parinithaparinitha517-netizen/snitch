@@ -1,0 +1,19 @@
+{
+  "name": "snitch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-validator": "^7.3.2",
+    "mongodb": "^6.12.0",
+    "mongoose": "^9.9.4",
+    "morgan": "^1.10.0"
+  }
+}
