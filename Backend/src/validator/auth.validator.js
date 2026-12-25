@@ -1,15 +1,15 @@
 import { body, validationResult } from "express-validator";
-export async function validation(req,res,next){
-    const error=validationResult(req)
-    if(!error.isEmpty){
-        return res.status(400).json({errors:errors.array()})
+export async function validation(req, res, next) {
+    const error = validationResult(req)
+    if (!error.isEmpty()) {
+        return res.status(400).json({ errors: error.array() })
     }
     next()
 
 
 }
 
-const validationRegisteredUser= [
+export const ValidationRegisteredUser = [
     body("email")
         .isEmail()
         .withMessage("Invalid email format"),
@@ -37,6 +37,19 @@ const validationRegisteredUser= [
         .isIn(["buyer", "seller"])
         .withMessage("Role must be either buyer or seller"),
     body("isSeller").isBoolean().withMessage("isSeller should be a boolean"),
-    validation()
+    validation
 ]
-export default validationRegisteredUser;
+
+export const ValidationLoginUser = [
+    body("email")
+        .isEmail()
+        .withMessage("Invalid email format"),
+
+    body("password")
+        .notEmpty()
+        .withMessage("Password is required"),
+
+    validation
+]
+
+export default ValidationRegisteredUser;
